@@ -4,6 +4,13 @@
 overrides:
   '@types/react': 19.2.5
   '@types/react-dom': 19.2.3
+  # Security (2026-12): transitive deps whose parents still pin vulnerable ranges.
+  # undici 5 via @ai-sdk/provider-utils (only Agent + fetch used; same API in 6).
+  'undici@<6.29.1': ^6.29.1
+  # zod 4.1.11 pinned exactly by @vercel/blob > @vercel/oidc > @vercel/cli-config.
+  '@vercel/cli-config>zod': ^4.6.7
+  # esbuild 0.18 via drizzle-kit > @esbuild-kit/core-utils (dev-server advisory).
+  '@esbuild-kit/core-utils>esbuild': ^0.25.0
 
 # Native/postinstall build scripts these deps need (was the unfilled placeholder).
 allowBuilds:
